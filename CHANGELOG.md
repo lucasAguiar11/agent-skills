@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.56.0 — 2026-12-03
+
 - `workflow-kit`: teste passa a ser a última coisa a mudar. `feature-delivery` e `test-guide` pedem antes uma mudança de produção que mantenha os testes como estão (assinatura compatível, valor padrão), e tratam muitos testes quebrando por uma mudança como sinal para repensar a mudança. O teste novo da feature fica protegido depois da primeira execução vermelha: o valor esperado sai do requisito, e a falha se corrige no código. Toda mudança de teste é classificada (nova classe `mechanical`, só setup e sem asserção) e listada no handoff e no plano; mudança de teste não listada no diff bloqueia o `done`.
 
 ## 1.55.0 — 2026-11-19
