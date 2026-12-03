@@ -65,6 +65,16 @@ Prefer the lowest layer that proves the behavior without mocking away the risk. 
 
 A red test exists to stop you. Making it green by editing the test instead of the code defeats its purpose. There are only two honest ways to turn a red test green: fix the production code, or change the test because the contract it asserts genuinely changed. The second is the exception and must be justified — never the default escape hatch.
 
+### Test edits are the last resort
+
+Default: zero edits to tests that already exist. Before touching a test, look for a production change that keeps it as it is: keep the old signature (a default, an optional argument), add instead of change, or fix the code. Edit a test only when the contract it asserts changed on purpose or the test itself is wrong.
+
+Many tests breaking from one change is a design signal, not a test chore: stop and reconsider the change before rewriting tests to fit it.
+
+### New tests are protected after their first red run
+
+Write the expected values of a new test from the requirement or contract, before running it against the code. Once a new test has run red, it is protected like the baseline: fix the code. Changing its expected value, matcher, or scenario after that red run needs the same classification as a baseline change (below) and is reported the same way. "The test was written wrong" for a test written minutes ago is still `test-was-wrong`: say which requirement it misread.
+
 ### Baseline is protected
 
 The green baseline is the set of tests that pass before your change — concretely, the tests on the base branch. Use `git` to establish it: `git diff --stat <base>...HEAD -- '**/*test*' '**/*spec*'` shows which test files you touched, and `git diff <base>...HEAD -- <test-file>` shows exactly how. If you cannot see a test in the diff, you did not change it; if you can, you must classify why (below).
@@ -79,10 +89,11 @@ During execution (especially `feature-delivery` `execute`), a baseline test must
 - changing an expected value to match the wrong output the code now produces;
 - weakening outside the test file: lowering `coverageThreshold`, adding `testPathIgnorePatterns` / `exclude` globs, narrowing the test match pattern, or disabling a suite in CI config. The test runner config and CI workflow are part of the baseline too.
 
-### Classify every baseline test change
+### Classify every test change
 
-When a baseline test must change, classify why and tie it to evidence:
+When a baseline test (or a new test after its first red run) must change, classify why and tie it to evidence:
 
+- `mechanical`: setup only — a constructor argument, a fixture field the type now requires, an import path — with no assertion, expected value, matcher, or scenario touched. Allowed, and still reported. If the diff touches any assertion line, it is not `mechanical`.
 - `feature-driven`: the asserted behavior changed on purpose and a plan task / feature brief documents that contract change. Allowed. The change must map to that task, and the new assertion must be at least as strong as the old one.
 - `test-was-wrong`: the test asserted incorrect behavior (a bug in the test itself). Allowed only with explicit user approval — flag it, do not silently rewrite.
 - `escape-hatch`: changing the test to dodge a real failure of the code. Forbidden. Stop and fix the code, or report the failure.
@@ -126,6 +137,7 @@ user-approved exception before execution.
 - Red test during execution → fix the code, not the test.
 - Need to delete, skip, or weaken a baseline test → stop and ask for explicit approval, with the reason classified above.
 - Cannot map a test edit to a planned contract change → treat it as `escape-hatch` and surface it instead of applying it.
+- Before claiming done → list every test file the diff modifies (`git diff --name-only <base> -- '**/*test*' '**/*spec*'`, plus untracked test files changed after their first run) and give each change its class. An unlisted or unclassified test change blocks completion.
 
 ## Approval Gate
 

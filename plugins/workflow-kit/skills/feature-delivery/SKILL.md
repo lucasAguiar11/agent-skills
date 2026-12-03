@@ -229,8 +229,9 @@ Run this sequence after focused verification passes and before commit/PR:
    become follow-up work.
 5. Capture the frozen evidence package before launching Validators:
    `git status --short`, the tracked diff/base range, every untracked feature
-   path (read as a new file), Task/ownership scope, and exact verification
-   results. `git diff` alone is incomplete because it omits untracked files.
+   path (read as a new file), Task/ownership scope, exact verification
+   results, and the classified list of test changes (`test-guide` Test
+   Integrity Gate). `git diff` alone is incomplete because it omits untracked files.
 6. Run one Validator per substantive workstream with that package. Revalidate
    only the workstream refuted with concrete evidence.
 7. Run the integrated final suite/build once on the frozen diff. Compare any
@@ -408,7 +409,7 @@ Use templates as output shapes, adapting paths only when the user or repository 
 - Do not claim completion without fresh verification evidence.
 - Do not call a final failure pre-existing without comparable pre-edit full-suite evidence. A failing test file touched by the feature is owned by the feature until proven otherwise; without that proof, keep status `in_progress` or `blocked`.
 - Do not set a feature to `done` (or any status change) in only one place. The status in `docs/features.md` (index), the feature brief/PRD, and the plan frontmatter must all match. A status changed in the brief but stale in the index is a defect — sync all three.
-- Do not delete, skip, or weaken a test that passed before the change in order to make execution green. Tests passing before the change form the protected baseline (see `test-guide` Test Integrity Gate). Any baseline test change must be classified `feature-driven` (mapped to a specific plan task that changes the asserted contract) and proven red-green, or `test-was-wrong` (explicit user approval first). A test edit that cannot be mapped to a planned contract change is an `escape-hatch`: stop, fix the code, and surface it to the user instead of applying it.
+- Do not edit a test to make execution green. A red test is fixed in the production code; test edits are the last resort (see `test-guide` Test Integrity Gate). Prefer a production change that keeps existing tests untouched (compatible signature, default argument); many tests breaking from one change means rethink the change, not rewrite the tests. This covers the protected baseline (tests passing before the change) and new tests of the feature after their first red run: write new tests' expected values from the requirement, then fix the code when they fail. Any such test change must be classified — `mechanical` (setup only, no assertion touched), `feature-driven` (mapped to a specific plan task that changes the asserted contract, proven red-green), or `test-was-wrong` (explicit user approval first) — and listed in the handoff and in the plan's `Post-execute Updates`. A test edit that cannot be mapped is an `escape-hatch`: stop, fix the code, and surface it to the user instead of applying it. An unlisted test change in the diff blocks `done`.
 - Do not finish an implementation review without invoking `test-guide` to audit the tests changed or added by the feature. Present the `keep/improve/remove/missing` classification, ask explicit approval before modifying any test, and do not mark the review as approved while `missing` items of medium or higher severity remain unaddressed.
 - Do not write review output to a separate file. Append `Review Findings` (pre-execute) or `Post-execute Updates` (post-execute) inside the plan being reviewed. Repeat rounds add rows/subsections to the same section — never new `*-review*.md` files.
 - Do not declare delivery complete or open a PR without running the Post-feature Checkpoint (`references/post-feature-checkpoint.md`) and reporting its result — clean or triggered. A triggered action is a proposal for its own feature/ADR; executing it inside the current feature's scope is a scope violation.

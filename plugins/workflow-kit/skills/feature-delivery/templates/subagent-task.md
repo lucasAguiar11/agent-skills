@@ -83,7 +83,7 @@ a stop condition before code changes.
 
 ## Test Integrity (Required for any role that touches code)
 
-Tests that passed before this task are a protected baseline. Do not delete, skip, or weaken a baseline test (or its runner/CI config) to make your change pass. A red test means fix the code, not the test. A baseline test may change only when it maps to this task's documented contract change (`feature-driven`, proven red-green) or is a genuine test bug (`test-was-wrong`, stop for approval first) — either way, report it in the handoff. An unmapped test edit is an `escape-hatch`: stop instead. See `test-guide` Test Integrity Gate.
+Test edits are the last resort. Tests that passed before this task are a protected baseline, and a new test you write is protected too once it has run red: a red test means fix the code, not the test. Prefer a production change that keeps existing tests untouched (compatible signature, default argument); if one change breaks many tests, stop and rethink the change. Write a new test's expected values from the requirement before running it. Do not delete, skip, or weaken a test (or its runner/CI config) to make your change pass. A protected test may change only as `mechanical` (setup only — constructor argument, required fixture field, import — no assertion touched), `feature-driven` (maps to this task's documented contract change, proven red-green), or `test-was-wrong` (stop for approval first). Report every such change in the handoff; an unmapped test edit is an `escape-hatch`: stop instead. See `test-guide` Test Integrity Gate.
 
 ## Verification
 
@@ -96,7 +96,7 @@ Tests that passed before this task are a protected baseline. Do not delete, skip
 - Missing dependency or contract.
 - Verification fails twice.
 - Shared contract not agreed when required.
-- A baseline test would need to be deleted, skipped, weakened, or changed without a documented contract mapping (`escape-hatch`).
+- A protected test (baseline, or new after its first red run) would need to be deleted, skipped, weakened, or changed without a `mechanical` reason or a documented contract mapping (`escape-hatch`).
 
 ## Handoff (Required)
 
@@ -116,7 +116,7 @@ Files changed:
 - path (create|modify|delete)
 
 Test changes:
-- none | <test path>: feature-driven (mapped to task <ref>, red-green proven) | test-was-wrong (approved) | escape-hatch (STOPPED — not applied)
+- none | <test path>: mechanical (setup only: <what>) | feature-driven (mapped to task <ref>, red-green proven) | test-was-wrong (approved) | escape-hatch (STOPPED — not applied)
 
 Invariant evidence:
 - <invariant> — <focused test command/result>

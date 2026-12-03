@@ -31,11 +31,12 @@ The Integration Coordinator must:
 2. Launch only the workstreams allowed in the current wave.
 3. Wait for all subagents in the wave to finish or stop.
 4. Collect each subagent's handoff block.
-5. Audit the `Test changes` field of every handoff. Any `escape-hatch`, or a
+5. Audit the `Test changes` field of every handoff against the diff. Any
+   `escape-hatch`, a `mechanical` change that touches an assertion, a
    `feature-driven` change not mapped to a plan task, or a `test-was-wrong`
-   without prior approval, blocks the wave — stop and ask the user. A baseline
-   test deleted/skipped/weakened in the diff but not reported is a defect;
-   surface it.
+   without prior approval blocks the wave — stop and ask the user. A test
+   changed in the diff but not reported (baseline, or a new test edited after
+   its first red run) is a defect; surface it.
 6. Run the wave verification profile from the plan. Use focused checks during
    intermediate waves and reserve the full suite/build for the final gate unless
    the plan explicitly opts into full verification per wave. Confirm skipped

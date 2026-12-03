@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `workflow-kit`: teste passa a ser a última coisa a mudar. `feature-delivery` e `test-guide` pedem antes uma mudança de produção que mantenha os testes como estão (assinatura compatível, valor padrão), e tratam muitos testes quebrando por uma mudança como sinal para repensar a mudança. O teste novo da feature fica protegido depois da primeira execução vermelha: o valor esperado sai do requisito, e a falha se corrige no código. Toda mudança de teste é classificada (nova classe `mechanical`, só setup e sem asserção) e listada no handoff e no plano; mudança de teste não listada no diff bloqueia o `done`.
+
 ## 1.55.0 — 2026-11-19
 
 - `workflow-kit`: `diff-review` ganha os eixos **Segurança** e **Processo**. Segurança olha só o que o diff toca na fronteira (dado de fora fora do contrato, concatenação em query/comando/JSON, segredo em log, auth e escopo, dependência) e marca `[Vulnerabilidade]` (cenário explorável; reprova) ou `[Exposição]` (proteção do repo ou do vizinho que faltou; não bloqueia). Processo julga a entrega contra a regra documentada (testes das invariantes, verificação depois da última edição, escopo cortado sem aprovação, docs e índice, dependência de release, revisão por quem escreveu) e marca `[Pendência]` (gate documentado; reprova) ou `[Aviso]`. Em diff grande, Processo fica com o agente principal, porque depende da conversa. Performance continua fora.
