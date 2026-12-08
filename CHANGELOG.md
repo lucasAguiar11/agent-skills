@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.57.0 — 2026-12-08
+
 - `workflow-kit`: ID da feature passa a ser `F-<id>-<slug>`, com `<id>` = minutos desde 1970 (UTC) em base 36 (5 caracteres, ex.: `F-ho6s0-tela-bandeja`). Sai o `FEAT-YYYYMMDD-<slug>`, que gastava 14 caracteres antes do assunto e cortava o nome na árvore de arquivos. Continua sem contador: cada worktree gera o seu ID, a ordem alfabética é a ordem de criação, e só duas features no mesmo minuto em worktrees diferentes colidem (conflito de arquivo no merge). Commits e PRs citam só `F-<id>`. O brief ganha `created:` no frontmatter; ADRs seguem `ADR-YYYYMMDD-<slug>`; artefatos antigos não são renomeados.
 
 ## 1.56.0 — 2026-12-03
