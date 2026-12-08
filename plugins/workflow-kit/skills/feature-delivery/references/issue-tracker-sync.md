@@ -105,7 +105,7 @@ Do not rewrite the content in tracker prose. Carry over what the brief and plan 
 | Open decisions | `Decision State` items that touch this task |
 | Depends on | `Parallelization` / `Wave Schedule` |
 
-**References carry repo + path, never pasted content.** `dm-tech/api → docs/plans/FEAT-…-plan.md
+**References carry repo + path, never pasted content.** `dm-tech/api → docs/plans/F-…-plan.md
 (Task 3)` survives the plan being edited; a pasted copy does not.
 
 ## Blocking dependencies are stated in the issue

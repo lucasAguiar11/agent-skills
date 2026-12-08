@@ -27,7 +27,7 @@ old files — it is about deciding what stays **visible in the working tree**:
 
 ## Inputs
 
-- `successor` — the feature ID that replaces the others (e.g. `FEAT-20260630-nova`).
+- `successor` — the feature ID that replaces the others (e.g. `F-hov80-nova`).
 - `superseded` — one or more old feature IDs being folded in.
 
 If the user names only the successor, find candidates: features in
@@ -49,9 +49,9 @@ the successor. Propose the list and confirm before deleting anything.
 
    Supersedes:
 
-   - **FEAT-20260101-antiga** — <one line: what it did and why it existed>.
+   - **F-hjb80-antiga** — <one line: what it did and why it existed>.
      Replaced because <reason>. Decisions: [ADR-…](../adr/ADR-….md). Detail in
-     git history (`git log -- docs/plans/FEAT-20260101-antiga-plan.md`).
+     git history (`git log -- docs/plans/F-hjb80-antiga-plan.md`).
    ```
 
    Keep each entry ~2–3 lines. If an old feature carried an ADR, add that ADR ID

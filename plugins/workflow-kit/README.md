@@ -97,7 +97,7 @@ O princípio central: **cada papel é um estágio com contrato de entrada/saída
 
 Em cada transição de estado (início de wave, veredito de QA, fechamento, bloqueio) o coordenador imprime:
 
-**FEAT-20260720-checkout** — Wave 2/3 `▓▓▓▓▓▓░░░ 67%`
+**F-hphg0-checkout** — Wave 2/3 `▓▓▓▓▓▓░░░ 67%`
 
 | WS | Papel | Tarefa | Progresso | Status |
 |---|---|---|---|---|

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `workflow-kit`: ID da feature passa a ser `F-<id>-<slug>`, com `<id>` = minutos desde 1970 (UTC) em base 36 (5 caracteres, ex.: `F-ho6s0-tela-bandeja`). Sai o `FEAT-YYYYMMDD-<slug>`, que gastava 14 caracteres antes do assunto e cortava o nome na árvore de arquivos. Continua sem contador: cada worktree gera o seu ID, a ordem alfabética é a ordem de criação, e só duas features no mesmo minuto em worktrees diferentes colidem (conflito de arquivo no merge). Commits e PRs citam só `F-<id>`. O brief ganha `created:` no frontmatter; ADRs seguem `ADR-YYYYMMDD-<slug>`; artefatos antigos não são renomeados.
+
 ## 1.56.0 — 2026-12-03
 
 - `workflow-kit`: teste passa a ser a última coisa a mudar. `feature-delivery` e `test-guide` pedem antes uma mudança de produção que mantenha os testes como estão (assinatura compatível, valor padrão), e tratam muitos testes quebrando por uma mudança como sinal para repensar a mudança. O teste novo da feature fica protegido depois da primeira execução vermelha: o valor esperado sai do requisito, e a falha se corrige no código. Toda mudança de teste é classificada (nova classe `mechanical`, só setup e sem asserção) e listada no handoff e no plano; mudança de teste não listada no diff bloqueia o `done`.

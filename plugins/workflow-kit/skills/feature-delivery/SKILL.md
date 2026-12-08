@@ -27,18 +27,21 @@ Repository-specific domain rules still live in the project `AGENTS.md`, not in t
 
 ## Feature ID format
 
-The `<FEATURE-ID>` placeholder used throughout this skill resolves to a **date + slug**, never a sequential counter:
+The `<FEATURE-ID>` placeholder used throughout this skill resolves to `F-<id>-<slug>`, never a sequential counter:
 
-- Feature: `FEAT-YYYYMMDD-<slug>` (e.g. `FEAT-20260608-tela-bandeja`)
-- ADR: `ADR-YYYYMMDD-<slug>` (e.g. `ADR-20260608-historico-global`)
-- `YYYYMMDD` is the artifact's creation date (an absolute calendar date, **never** an incrementing count).
+- Feature: `F-<id>-<slug>` (e.g. `F-ho6s0-tela-bandeja`). In commits, PRs and conversation the prefix alone (`F-ho6s0`) is enough.
+- `<id>` is the creation time as minutes since the Unix epoch (UTC) in base 36: 5 lowercase characters until 2084.
+  - Generate: `node -e 'console.log(Math.floor(Date.now()/60000).toString(36))'`, or without Node: `python3 -c 'import time;n=int(time.time()//60);print("".join("0123456789abcdefghijklmnopqrstuvwxyz"[n//36**i%36] for i in range(4,-1,-1)))'`
+  - Read back: `node -e 'console.log(new Date(parseInt("ho6s0",36)*60000).toISOString())'`
 - `<slug>` is the title in kebab-case, without accents, kept short.
+- The feature brief records the calendar date in its frontmatter (`created: YYYY-MM-DD`).
+- ADR: `ADR-YYYYMMDD-<slug>` (e.g. `ADR-20260608-historico-global`), where `YYYYMMDD` is the ADR's creation date.
 
-**Why date + slug instead of a sequential counter.** A sequential scheme (`FEAT-0001`, `FEAT-0002`, …) races between git worktrees: each worktree scans the same folder, finds the same highest number, and reserves the same next ID — because worktrees share one `.git` but have separate working trees, so neither sees the other's uncommitted artifact. There is no coordination point. Date + slug has no shared counter to contend for: two worktrees creating features the same day still differ by slug, so IDs never collide.
+**Why a minute timestamp instead of a counter or the plain date.** A sequential scheme (`FEAT-0001`, `FEAT-0002`, …) races between git worktrees: each worktree scans the same folder, finds the same highest number, and reserves the same next ID — because worktrees share one `.git` but have separate working trees, so neither sees the other's uncommitted artifact. There is no coordination point. A plain date (`FEAT-YYYYMMDD-<slug>`) avoids the race but spends 14 characters before the subject, so file trees truncate the part that identifies the feature, and two features of the same day differ only by slug. The base-36 minute is short, needs no coordination, and sorts chronologically (fixed width; digits sort before letters). Two features only share an `<id>` when created in the same minute in different worktrees; the identical file names then conflict on merge, and the later one generates a new `<id>`.
 
 The rest of this document keeps the `<FEATURE-ID>` placeholder; this section is the single anchor for what that placeholder expands to.
 
-Artifacts that already exist with a sequential ID are **not** renamed. The date + slug format applies only to artifacts created from now on.
+Artifacts that already exist with an older ID (`FEAT-YYYYMMDD-<slug>` or sequential) are **not** renamed unless the user asks. The `F-<id>-<slug>` format applies to features created from now on.
 
 ## Default Flow
 
@@ -252,7 +255,7 @@ Run this sequence after focused verification passes and before commit/PR:
 When registering a feature (step 2):
 
 - Each worktree creates and edits only **its own** `docs/features/<FEATURE-ID>.md`. Never touch another worktree's feature file.
-- The row added to the `docs/features.md` table must be inserted **ordered by ID (date)**, not appended as a fixed line at the same shared bottom of the table. Two worktrees that both append to the same trailing position produce overlapping edits on the same line and conflict on merge; inserting in date order means each new row lands at a different position and the index file merges cleanly.
+- The row added to the `docs/features.md` table must be inserted **ordered by ID (creation time)**, not appended as a fixed line at the same shared bottom of the table. Two worktrees that both append to the same trailing position produce overlapping edits on the same line and conflict on merge; inserting in ID order means each new row lands at a different position and the index file merges cleanly.
 
 ## Review Output Location
 

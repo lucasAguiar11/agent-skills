@@ -1,12 +1,12 @@
 ---
-feature_id: FEAT-20260608-tela-bandeja
+feature_id: F-ho6s0-tela-bandeja
 status: draft
 owner: TBD
-source: docs/features/FEAT-20260608-tela-bandeja.md
+source: docs/features/F-ho6s0-tela-bandeja.md
 adr: []
 ---
 
-# FEAT-20260608-tela-bandeja Implementation Plan
+# F-ho6s0-tela-bandeja Implementation Plan
 
 > Section weight follows the change. For a Level 0 micro-change or any
 > single-workstream plan, keep only `Goal`, `Tasks`, `Verification`, `Risks`
@@ -84,7 +84,7 @@ Forbidden paths:
 
 | Dependency | Type | Notes |
 |---|---|---|
-| FEAT-20260607-base-bandeja | contract | Contract must be agreed before implementation. |
+| F-ho5o0-base-bandeja | contract | Contract must be agreed before implementation. |
 
 Shared contracts for parallel work:
 - PORT-001:

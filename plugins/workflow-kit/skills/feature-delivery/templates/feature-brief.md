@@ -1,11 +1,12 @@
 ---
-feature_id: FEAT-20260608-tela-bandeja
+feature_id: F-ho6s0-tela-bandeja
+created: 2026-06-08
 status: draft
 owner: TBD
 depends_on: []
 impacts: []
 adr: []
-plan: docs/plans/FEAT-20260608-tela-bandeja-plan.md
+plan: docs/plans/F-ho6s0-tela-bandeja-plan.md
 # Issue tracker refs. Written only when Issue Tracker Sync ran; omit the whole
 # block otherwise. Canonical location for the sync's idempotency check —
 # see references/issue-tracker-sync.md.
@@ -16,7 +17,7 @@ issues:
   tasks: []     # one entry per plan Task, e.g. ["Task 1: #43", "Task 2: #44"]
 ---
 
-# FEAT-20260608-tela-bandeja - Feature Title
+# F-ho6s0-tela-bandeja - Feature Title
 
 ## Objective
 

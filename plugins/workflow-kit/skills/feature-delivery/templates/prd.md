@@ -1,12 +1,12 @@
 ---
-feature_id: FEAT-20260608-tela-bandeja
+feature_id: F-ho6s0-tela-bandeja
 status: draft
 owner: TBD
-plan: docs/plans/FEAT-20260608-tela-bandeja-plan.md
+plan: docs/plans/F-ho6s0-tela-bandeja-plan.md
 adr: []
 ---
 
-# PRD - FEAT-20260608-tela-bandeja - Product Title
+# PRD - F-ho6s0-tela-bandeja - Product Title
 
 ## Executive Summary
 

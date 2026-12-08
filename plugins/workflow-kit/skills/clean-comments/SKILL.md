@@ -159,13 +159,13 @@ git diff -U0 -U1 | rg -B0 -A1 "^\+\s*//"
 
 Três sinais de descarte, aplicados nessa ordem:
 
-1. **Repetição** — a mesma justificativa aparece em N lugares (`FEAT-XXXX: <mesma frase>` no schema, na
+1. **Repetição** — a mesma justificativa aparece em N lugares (`F-xxxxx: <mesma frase>` no schema, na
    entity, no port, no DTO, no use case). Fica **uma**, no ponto menos dedutível; as outras saem.
    Justificativa repetida não é ênfase, é ruído multiplicado.
 2. **Paráfrase da linha seguinte** — `// rascunho não vira contrato` sobre `if (status !== 'approved') throw`,
    `// ADMIN-only` sobre `@Roles(Role.ADMIN)`, `// idempotente` sobre um early-return óbvio. O código
    já diz; o comentário só traduz.
-3. **Só o ID da feature** — `// FEAT-20260727: …` que, tirado o ID, não sobra invariante nenhuma.
+3. **Só o ID da feature** — `// F-hpp80: …` que, tirado o ID, não sobra invariante nenhuma.
    Rastreabilidade é trabalho do git/plano, não do código.
 
 Teste final por comentário sobrevivente: **nomeie o motivo em uma palavra** (escala, ordem,
