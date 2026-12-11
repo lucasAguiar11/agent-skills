@@ -127,6 +127,7 @@ Depois de editar o config, **reinicie o OpenCode** para carregar as skills.
 - `prd`
 - `create-architectural-decision-record`
 - `commit`
+- `create-pr` (abre ou atualiza o PR da branch: título Conventional Commits e corpo em pt-BR para o revisor; mostra e aguarda aprovação; adaptada da `pr-writer` da Sentry)
 - `code-review-and-quality` (review multi-eixo de PR/MR ou de diff local; ex-`pr-review`)
 - `diff-review` (review pt-BR de diff: a feature faz o que se propõe e faz sentido + risco de segurança na fronteira + aderência aos padrões do repo + enxugamento via `ponytail-review` + gaps no processo de entrega; só aponta o que tem evidência; modo rápido no agente `diff-reviewer`, modelo haiku; ex-`revisao-ponytail`)
 - `supersede-feature`
