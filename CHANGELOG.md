@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.58.0 — 2026-12-11
+
 - `workflow-kit`: nova skill `create-pr`, que a `feature-delivery` já citava e não existia. Abre ou atualiza o PR da branch atual com título Conventional Commits e corpo em português escrito para o revisor (o que mudou, o efeito e, se não for óbvio, o porquê; sem seções padrão nem log de validação). Mostra o PR planejado e aguarda aprovação antes de criar ou editar; não commita (isso é da `commit`); abre pronto para revisão, rascunho só se pedido. Adaptada da `pr-writer` de `getsentry/skills` (Apache-2.0).
 
 ## 1.57.0 — 2026-12-08
