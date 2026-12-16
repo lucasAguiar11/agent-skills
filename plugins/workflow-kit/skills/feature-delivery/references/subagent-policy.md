@@ -70,7 +70,7 @@ Map roles to Task tool `subagent_type` unless the user specifies otherwise. Read
 | Worker | `generalPurpose` | no | `standard` | Bounded implementation slice |
 | Reviewer | `generalPurpose` | yes | `standard` | Plan/spec/test review |
 | Verifier | `shell` | yes* | `fast` | Run lint/test/build commands |
-| Validator | `workflow-kit:task-validator` | yes* | `standard` | Adversarial per-task check; re-runs verification, never trusts pasted output |
+| Validator | `workflow-kit:task-validator` | yes* | `standard` | Adversarial per-task check, one pass over the diff; trusts the Coordinator's frozen verification output, ignores the Worker's pasted output, never runs suites or builds |
 | CI investigator | `ci-investigator` | yes | `standard` | Single failing PR check diagnosis |
 
 \* Verifier and Validator must not mutate code. If a command would modify files, stop and report.

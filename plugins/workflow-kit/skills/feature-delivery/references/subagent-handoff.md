@@ -52,6 +52,11 @@ Before the final validation wave, freeze and record one evidence package:
 - Task/ownership scope and Worker handoff;
 - exact focused and final verification output.
 
+The Validator treats this output as evidence and does not re-run suites,
+builds, or container-backed tests; it re-runs only a cheap focused check that a
+finding depends on. Launch it at its default tier (`standard`); raise it only
+under the `quality` cost profile.
+
 `git diff` without the untracked manifest is incomplete. When the host prevents
 Validator commands, attach this package to the launch prompt instead of
 starting an evidence-request loop.
