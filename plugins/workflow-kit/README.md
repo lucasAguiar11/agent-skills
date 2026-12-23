@@ -6,9 +6,19 @@ Um pipeline de entrega de features onde uma equipe de agentes de IA trabalha com
 
 O princípio central: **cada papel é um estágio com contrato de entrada/saída, não uma persona**. Nenhum agente "finge ser gerente" — cada um recebe uma tarefa escopada, contexto mínimo e um critério de aceite verificável.
 
+## Mapa local do projeto
+
+A skill [project-index](skills/project-index/SKILL.md) localiza áreas, manifestos, guias e testes candidatos em um worktree Git. Atualiza os metadados na consulta e guarda o índice fora dos arquivos versionados. Requer Python 3.10+ e Git.
+
+Para JS e TS, `project_index.py --impact HEAD --limit 6` sugere uma primeira rodada por tipo de teste. O cálculo segue imports reversos e indica verificações pendentes. Use a base do trabalho real e preserve as suítes finais.
+
+## Validação em segundo plano
+
+O [executor](skills/incremental-validation/references/checks.md) pode acompanhar verificações em sessões assíncronas do host. As opções `--guard` e `--verify` ajudam a identificar resultados desatualizados antes de reutilizá-los.
+
 ## Validação durante a implementação
 
-A skill [incremental-validation](skills/incremental-validation/SKILL.md) orienta a seleção de diagnósticos, lint e testes em cada preset. Pode ser usada diretamente em correções pequenas. A medição de duração é opcional e local. O [protocolo de agentes](skills/fast-subagent-protocol/SKILL.md) aproveita especialistas disponíveis sem exigir um perfil específico do Codex.
+A skill [incremental-validation](skills/incremental-validation/SKILL.md) orienta a seleção de diagnósticos, lint e testes em cada preset. Pode aplicar Turbo diretamente em correções pequenas sem carregar a orquestração de feature-delivery. A medição de duração é opcional e local. O [protocolo de agentes](skills/fast-subagent-protocol/SKILL.md) aproveita especialistas disponíveis sem exigir um perfil específico do Codex.
 
 ## O time
 
@@ -199,9 +209,14 @@ público — na linha de lançamento daquele papel.
 
 | Preset | Uso | Cerimônia |
 |---|---|---|
+| `turbo` | Correção trivial, reversível e isolada com impacto conhecido | Execução direta, teste focado e revisão local |
 | `fast-contract` | Consumidor de contrato HTTP/evento já comprovado | Snapshot, Worker, Validator, checks focados e build final |
 | `standard` | Feature bem entendida sem decisão estrutural | Brief + plano compacto |
 | `full` | Contrato, persistência, auth, migration, Figma, shell/design system ou ownership compartilhado | Artefatos e waves completos |
+
+O roteamento automático preserva planos existentes e prioriza os riscos. Por exemplo, corrigir uma legenda local pode usar `turbo`. Alterar arredondamento financeiro exige pelo menos `standard`. Mudar um contrato público exige `full`. A skill carrega as instruções de cada etapa quando precisa delas.
+
+Para rodar verificações independentes, medir tempo ou reaproveitar evidências locais, veja o [guia do executor](skills/incremental-validation/references/checks.md).
 
 ## Integração com contrato já publicado
 

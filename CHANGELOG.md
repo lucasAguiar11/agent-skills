@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 1.62.0 — 2026-12-23
+
+Esta publicação inclui as mudanças da versão local 1.61.0.
+
+- O modo Turbo prioriza correções triviais e reversíveis. O orquestrador carrega instruções por etapa e a validação incremental funciona também fora de `feature-delivery`.
+- A skill `project-index` mantém um índice local por worktree. A opção `--impact` prioriza testes JS e TS para a primeira rodada e preserva a validação final.
+- O executor opcional mede duração e status, roda até duas verificações independentes em paralelo e permite reuso com entradas declaradas. Os recibos de `--guard` e `--verify` ajudam a identificar resultados desatualizados em sessões assíncronas.
+- A validação incremental recomenda RTK para prévias de patches extensos e preserva o Git original para revisão e evidência exata.
+
 ## 1.60.0 — 2026-12-23
 
 - O workflow-kit passa a usar a skill `incremental-validation` nos três presets de entrega. Ela orienta a seleção de diagnósticos e testes conforme o risco e distingue uma execução sem testes de uma validação de comportamento. O utilitário opcional `time_check.py` mede a duração e preserva o código de saída do comando.
