@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 1.60.0 — 2026-12-23
+
+- O workflow-kit passa a usar a skill `incremental-validation` nos três presets de entrega. Ela orienta a seleção de diagnósticos e testes conforme o risco e distingue uma execução sem testes de uma validação de comportamento. O utilitário opcional `time_check.py` mede a duração e preserva o código de saída do comando.
+- O protocolo de delegação aproveita especialistas locais compatíveis com o papel autorizado, sem exigir um perfil específico ou criar novas etapas de revisão.
+
 ## 1.59.0 — 2026-12-16
 
 - `workflow-kit`: o `task-validator` ficou rápido. Ele rodava de novo as suítes e o build que o coordenador já tinha rodado no diff congelado, porque tratava toda saída colada como "evidência zero". Agora só a saída do Worker é desconsiderada. A do coordenador vale e não é repetida. O agente nunca roda suíte inteira, build nem teste com container, e só roda um teste focado quando um achado depende dele. Faz uma passada só sobre o diff, procura riscos com grep em vez de ler módulos inteiros, para no primeiro P0/P1 com evidência e tem orçamento de cerca de 15 chamadas. O que não conseguiu checar sai como `unverified`, em vez de virar `refuted` por padrão. O modelo padrão passa a ser `sonnet` (tier `standard` da política); o coordenador sobe para `opus` só no perfil `quality`.
