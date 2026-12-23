@@ -21,6 +21,10 @@ NO COMPLETION CLAIMS WITHOUT FRESH VERIFICATION EVIDENCE
 
 If you haven't run the verification command in this message, you cannot claim it passes.
 
+## Scope of evidence
+
+Use the evidence from `incremental-validation` to distinguish diagnostics, type checks, focused tests and final checks. Check the actual selection and revision. Zero selected tests, an interrupted process or a successful lint run cannot establish behavior. Report missing coverage explicitly. Reuse fresh results on the same frozen diff within this verification pass.
+
 ## The Gate Function
 
 ```

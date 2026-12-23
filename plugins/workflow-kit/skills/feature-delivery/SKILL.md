@@ -43,6 +43,10 @@ The rest of this document keeps the `<FEATURE-ID>` placeholder; this section is 
 
 Artifacts that already exist with an older ID (`FEAT-YYYYMMDD-<slug>` or sequential) are **not** renamed unless the user asks. The `F-<id>-<slug>` format applies to features created from now on.
 
+## Development loop
+
+For every preset, load the bundled `incremental-validation` skill once before implementation, including direct fixes and approved plans. Use it at the existing baseline and focused verification steps. Keep small changes inline when allowed. Reuse current evidence across handoffs and preserve the preset's final checks. This adds no wave or approval.
+
 ## Default Flow
 
 1. Select the `fast-contract`, `standard`, or `full` preset, then choose the lightest useful artifact set. See `references/workflow-presets.md`. For a cross-repo handoff, load `safe-handoff-execution` before discovery.

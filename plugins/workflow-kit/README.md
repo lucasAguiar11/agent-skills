@@ -6,6 +6,10 @@ Um pipeline de entrega de features onde uma equipe de agentes de IA trabalha com
 
 O princípio central: **cada papel é um estágio com contrato de entrada/saída, não uma persona**. Nenhum agente "finge ser gerente" — cada um recebe uma tarefa escopada, contexto mínimo e um critério de aceite verificável.
 
+## Validação durante a implementação
+
+A skill [incremental-validation](skills/incremental-validation/SKILL.md) orienta a seleção de diagnósticos, lint e testes em cada preset. Pode ser usada diretamente em correções pequenas. A medição de duração é opcional e local. O [protocolo de agentes](skills/fast-subagent-protocol/SKILL.md) aproveita especialistas disponíveis sem exigir um perfil específico do Codex.
+
 ## O time
 
 | Papel | Quem é | Responsabilidade |

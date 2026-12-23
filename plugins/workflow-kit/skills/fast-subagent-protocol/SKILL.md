@@ -19,6 +19,20 @@ Otimize o tempo total até uma entrega verificada e o volume total de contexto, 
 
 Inclua em cada atribuição: `Prioridade: menor tempo até entrega verificada e menor contexto total; reporte apenas resultado, evidência e próximo passo, sem omitir bloqueios ou critérios de aceite.`
 
+## Especialistas locais opcionais
+
+Após confirmar a autorização e o papel previsto no plano, confira os agentes disponíveis no host. Escolha um especialista compatível com o escopo, permissões e nível mínimo do papel. Respeite o modelo solicitado. Sem correspondência, use o papel original do workflow.
+
+| Papel já autorizado | Agente compatível |
+|---|---|
+| Scout de código | `dev-explorer` |
+| Análise de arquitetura | `architect` |
+| Worker de implementação ou testes | `implementer` ou `test-engineer` |
+| Investigação somente leitura | `debugger` |
+| Revisão independente | `reviewer`, `contract-auditor` ou `financial-auditor`, conforme o risco |
+
+Não crie uma frente por especialidade. Mantenha o Validator independente do autor e preserve seu contrato de validação. Inclua na atribuição a base do diff, as verificações já feitas e a lacuna a cobrir. Um perfil local do Codex seleciona modelo e esforço, sem alterar o preset de entrega ou autorizar delegação.
+
 ## Decidir se delega
 
 Delegue somente quando houver:
