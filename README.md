@@ -165,7 +165,7 @@ Depois de editar o config, **reinicie o OpenCode** para carregar as skills.
 O orquestrador escolhe o menor conjunto de artefatos para a mudança e avança por portões verificáveis. Os passos pesados (waves, subagents) só aparecem quando há trabalho paralelo real; um micro-change usa só `Goal / Tasks / Verification / Risks`.
 
 ```text
-triage   → escolhe explicitamente fast-contract, standard ou full
+triage   → escolhe explicitamente turbo, fast-contract, standard ou full
    │        registra evidência do roteamento, cost profile e write scope
    │
 plan     → feature brief / PRD / ADR (quando estrutural) + plano

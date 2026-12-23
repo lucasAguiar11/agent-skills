@@ -2,7 +2,7 @@
 
 Infer the mode from the request.
 
-Before choosing a mode, select a preset from `workflow-presets.md`. `fast-contract` normally enters `triage` then `execute`; `standard` and `full` use the normal mode pipeline.
+Before choosing a mode, select a preset from `workflow-presets.md`. Eligible `turbo` requests follow the inline procedure in `SKILL.md` and skip this pipeline. `fast-contract` normally enters `triage` then `execute`; `standard` and `full` use the normal mode pipeline.
 
 ## Mode Pipeline and Subagents
 
@@ -107,7 +107,7 @@ Output location: append the findings to the plan being reviewed (`docs/plans/<FE
 
 ## execute
 
-Use when the user explicitly asks to execute or implement — including an upfront request that triggered planning in the same flow (single-approval rule, `SKILL.md` → `Default Flow`, last step): in that case the plan self-review passing and the decision gate finding no `blocking` decision **are** the approval; set the plan to `approved` and continue without asking again.
+Use when the user explicitly asks to execute or implement — including an upfront request that triggered planning in the same flow (single-approval rule, `delivery-planning.md` → `Default Flow`, last step): in that case the plan self-review passing and the decision gate finding no `blocking` decision **are** the approval; set the plan to `approved` and continue without asking again.
 
 For the `fast-contract` preset, the Contract Snapshot replaces the plan and its approval/validation fields. It must include source, request/response/error mapping, write scope, focused verification, final build, and the user's execution request. This preset has one Worker, one Validator, no waves, and no plan status updates.
 
